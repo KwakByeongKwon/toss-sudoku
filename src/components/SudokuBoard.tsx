@@ -1,5 +1,5 @@
 import React from 'react';
-import { SudokuBoard as SudokuBoardType } from '../logic/sudoku';
+import type { SudokuBoard as SudokuBoardType } from '../logic/sudoku';
 
 interface Props {
   board: SudokuBoardType;

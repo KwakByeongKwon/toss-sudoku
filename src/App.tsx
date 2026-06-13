@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { 
   generateFullBoard, 
   createPuzzle, 
-  SudokuBoard as SudokuBoardType,
+  type SudokuBoard as SudokuBoardType,
   isBoardComplete
 } from './logic/sudoku';
 import SudokuBoard from './components/SudokuBoard';
