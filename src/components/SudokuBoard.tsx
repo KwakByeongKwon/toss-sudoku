@@ -17,20 +17,18 @@ const SudokuBoard: React.FC<Props> = ({ board, notes, initialBoard, selectedCell
       (Math.floor(selectedCell.row / 3) === Math.floor(r / 3) && Math.floor(selectedCell.col / 3) === Math.floor(c / 3)));
   
   const getCellClassName = (r: number, c: number) => {
-    let base = "relative flex items-center justify-center text-2xl font-medium cursor-pointer transition-colors duration-100 h-10 w-10 sm:h-12 sm:w-12 border-[0.5px] border-toss-gray-200";
+    let base = "relative flex items-center justify-center text-2xl font-bold cursor-pointer transition-all duration-200 h-10 w-10 sm:h-12 sm:w-12 border-[0.5px] border-toss-gray-200";
     
-    // Thick borders for 3x3 grids
-    if (r % 3 === 0) base += " border-t-2 border-t-toss-gray-400";
-    if (c % 3 === 0) base += " border-l-2 border-l-toss-gray-400";
-    if (r === 8) base += " border-b-2 border-b-toss-gray-400";
-    if (c === 8) base += " border-r-2 border-r-toss-gray-400";
+    // Thick borders for 3x3 grids using border-width
+    if (r % 3 === 0 && r !== 0) base += " border-t-2 border-t-toss-gray-300";
+    if (c % 3 === 0 && c !== 0) base += " border-l-2 border-l-toss-gray-300";
 
     if (isSelected(r, c)) {
-      base += " bg-toss-blue/10 text-toss-blue z-10 ring-2 ring-toss-blue ring-inset";
+      base += " bg-toss-blue/20 text-toss-blue z-10 ring-[2.5px] ring-toss-blue ring-inset scale-[1.02] shadow-lg rounded-sm";
     } else if (isHighlighted(r, c)) {
-      base += " bg-toss-gray-100";
+      base += " bg-toss-blue/[0.04]";
     } else {
-      base += " bg-white";
+      base += " bg-white hover:bg-toss-gray-50";
     }
 
     const value = board[r][c];
@@ -38,18 +36,18 @@ const SudokuBoard: React.FC<Props> = ({ board, notes, initialBoard, selectedCell
     const isWrong = value !== null && !isInitial && value !== solution[r][c];
 
     if (isInitial) {
-      base += " text-toss-gray-900 font-bold";
+      base += " text-toss-gray-900";
     } else if (isWrong) {
-      base += " text-red-500";
+      base += " text-red-500 font-black";
     } else {
-      base += " text-toss-blue";
+      base += " text-toss-blue font-black";
     }
 
     return base;
   };
 
   return (
-    <div className="grid grid-cols-9 border-toss-gray-400 select-none shadow-xl rounded-sm overflow-hidden">
+    <div className="grid grid-cols-9 bg-white p-1 rounded-xl shadow-inner border border-toss-gray-200 overflow-hidden">
       {board.map((row, r) =>
         row.map((cell, c) => (
           <div
@@ -58,14 +56,14 @@ const SudokuBoard: React.FC<Props> = ({ board, notes, initialBoard, selectedCell
             onClick={() => onCellSelect(r, c)}
           >
             {cell !== null ? (
-              cell
+              <span className="animate-in zoom-in duration-300">{cell}</span>
             ) : (
-              <div className="grid grid-cols-3 w-full h-full p-0.5">
+              <div className="grid grid-cols-3 w-full h-full p-1 opacity-60">
                 {notes[r][c].map((active, idx) => (
                   <div 
                     key={idx} 
-                    className={`flex items-center justify-center text-[8px] sm:text-[10px] leading-none ${
-                      active ? 'text-toss-gray-500' : 'text-transparent'
+                    className={`flex items-center justify-center text-[7px] sm:text-[9px] leading-none font-bold transition-all duration-300 ${
+                      active ? 'text-toss-gray-400 scale-100' : 'text-transparent scale-0'
                     }`}
                   >
                     {idx + 1}
